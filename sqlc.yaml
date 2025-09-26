@@ -4,6 +4,17 @@ sql:
     schema: "migration/postgresql"
     queries:
       [
+        "internal/db/query/pg_form_command.sql",
+        "internal/db/query/pg_form_query.sql",
+      ]
+    gen:
+      go:
+        package: "dbform"
+        out: "internal/db/generated/form"
+  - engine: "postgresql"
+    schema: "migration/postgresql"
+    queries:
+      [
         "internal/db/query/pg_response_command.sql",
         "internal/db/query/pg_response_query.sql",
       ]
